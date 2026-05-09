@@ -1,0 +1,347 @@
+/* ═══════════════════════════════════════════════════
+   App — Page Layout
+═══════════════════════════════════════════════════ */
+
+.app-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 64px 24px 80px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Hero ── */
+.app-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.app-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+
+.app-title {
+  margin: 8px 0 0 !important;
+}
+
+.app-subtitle {
+  font-size: 16px;
+  color: var(--text);
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+/* ── Demo section ── */
+.app-demo {
+  width: 100%;
+  max-width: 560px;
+}
+
+.app-demo-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Selected result feedback */
+.app-selected {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  font-size: 14px;
+  animation: fade-in 0.2s ease;
+}
+
+.app-selected-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.app-selected-value {
+  font-weight: 600;
+  color: var(--text-h);
+  flex: 1;
+}
+
+.app-selected-category {
+  font-size: 12px;
+  color: var(--text);
+  background: var(--code-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ── Feature pills ── */
+.app-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 720px;
+}
+
+.app-feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-h);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.app-feature-pill:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.app-feature-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* ── Architecture cards ── */
+.app-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.app-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.app-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 4px 20px var(--accent-bg);
+  transform: translateY(-2px);
+}
+
+.app-card h2 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: var(--accent) !important;
+  margin: 0 0 8px !important;
+  font-family: var(--mono) !important;
+  letter-spacing: 0 !important;
+}
+
+.app-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ═══════════════════════════════════════════════════
+   Autocomplete Component Styles
+═══════════════════════════════════════════════════ */
+
+/* ── Container ── */
+.autocomplete-root {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Search Input ── */
+.autocomplete-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-family: var(--sans);
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow);
+}
+
+.autocomplete-input::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.autocomplete-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-bg), var(--shadow);
+}
+
+/* ── Popup ── */
+.autocomplete-popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: popup-in 0.12s ease;
+}
+
+/* ── Suggestions list ── */
+.autocomplete-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ── Suggestion item ── */
+.autocomplete-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.autocomplete-option:hover,
+.autocomplete-option[aria-selected='true'] {
+  background: var(--accent-bg);
+}
+
+.autocomplete-option mark {
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.autocomplete-option-subtitle {
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* ── Loading (skeletons) ── */
+.autocomplete-loading {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.autocomplete-skeleton-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.autocomplete-skeleton-bar {
+  height: 13px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    var(--code-bg) 50%,
+    var(--border) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+
+.autocomplete-skeleton-bar.sub {
+  height: 10px;
+  opacity: 0.7;
+}
+
+/* ── Empty / Error / Offline states ── */
+.autocomplete-state {
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.autocomplete-state-icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.autocomplete-state-message {
+  display: block;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.autocomplete-retry-btn {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.autocomplete-retry-btn:hover {
+  background: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+/* ═══════════════════════════════════════════════════
+   Animations
+═══════════════════════════════════════════════════ */
+
+@keyframes popup-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
